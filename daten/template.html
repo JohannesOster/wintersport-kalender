@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wintersport-Kalender 2026/27</title>
+<style>
+:root{
+  --ink:#1d2430; --muted:#5d6878; --line:#d9dee6; --bg:#f6f7f9; --paper:#fff;
+  --we:#fff7e6; --today:#ffe08a;
+  --alpin:#1f5fa8; --alpin-bg:#eef4fb;
+  --spr:#1d7a4c; --spr-bg:#edf7f1;
+  --kombi:#8a4bb0; --kombi-bg:#f5effa;
+  --bia:#b23a2e; --bia-bg:#fbefed;
+  --big:#c98a00;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.35 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{padding:20px 16px 8px;max-width:1500px;margin:0 auto}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin-top:4px}
+.controls{display:flex;gap:8px;align-items:center;flex-shrink:0}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+button,.filter>summary{font:inherit;padding:8px 16px;border-radius:8px;border:1px solid #1f5fa8;background:#1f5fa8;color:#fff;cursor:pointer}
+button:hover{background:#174a85}
+.filter{position:relative}
+.filter>summary{list-style:none;background:var(--paper);color:#1f5fa8;user-select:none}
+.filter>summary::-webkit-details-marker{display:none}
+.filter>summary:hover,.filter[open]>summary{background:#eef4fb}
+.filter>summary .n{display:none;margin-left:6px;background:#1f5fa8;color:#fff;border-radius:9px;padding:0 7px;font-size:12px;font-weight:700}
+.filter.active>summary .n{display:inline-block}
+.panel{position:absolute;right:0;top:calc(100% + 6px);z-index:10;background:var(--paper);border:1px solid var(--line);
+  border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:12px 16px;width:max-content;max-width:calc(100vw - 32px)}
+.panel h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.panel h3+div{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.panel label{white-space:nowrap;cursor:pointer}
+.panel .reset{background:none;border:0;color:#1f5fa8;padding:0;text-decoration:underline}
+.wrap{max-width:1500px;margin:0 auto;padding:0 16px 40px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px;background:var(--paper);
+  border:1px solid var(--line);border-radius:10px;table-layout:fixed}
+thead th{position:sticky;top:0;z-index:2;background:var(--paper);box-shadow:0 6px 8px -6px rgba(0,0,0,.25);font-size:13px;text-transform:uppercase;letter-spacing:.03em;
+  padding:8px 6px;border-bottom:3px solid;text-align:left}
+thead th.date{width:74px;border-bottom-color:var(--ink)}
+th.alpin{color:var(--alpin);border-bottom-color:var(--alpin)}
+th.spr{color:var(--spr);border-bottom-color:var(--spr)}
+th.kombi{color:var(--kombi);border-bottom-color:var(--kombi)}
+th.bia{color:var(--bia);border-bottom-color:var(--bia)}
+tr.month th{background:var(--ink);color:#fff;text-align:left;font-size:16px;padding:6px 10px;letter-spacing:.02em}
+td,tbody th.date{border-bottom:1px solid var(--line);padding:5px 6px;vertical-align:top}
+td+td{border-left:1px solid #eef0f3}
+tbody th.date{text-align:left;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wd{display:inline-block;width:1.7em;color:var(--muted);font-weight:500}
+tr.we th.date,tr.we td{background:var(--we)}
+tr.we .wd{color:var(--ink);font-weight:700}
+tr.today th.date{background:var(--today)}
+tr.today th.date::after{content:"heute";display:block;font-size:11px;font-weight:700;text-transform:uppercase}
+tr.past{opacity:.55}
+.ev{padding:2px 5px;border-radius:5px;margin:1px 0 3px;border-left:3px solid}
+td.alpin .ev{background:var(--alpin-bg);border-color:var(--alpin)}
+td.spr .ev{background:var(--spr-bg);border-color:var(--spr)}
+td.kombi .ev{background:var(--kombi-bg);border-color:var(--kombi)}
+td.bia .ev{background:var(--bia-bg);border-color:var(--bia)}
+.ev b{font-weight:650}
+.t{font-weight:700;font-variant-numeric:tabular-nums}
+.pl{display:block}
+.nat{color:var(--muted);font-size:.85em}
+.ev.aut .pl{font-weight:600}
+.ev.aut .nat{color:#c8102e;font-weight:700}
+.g{display:inline-block;font-size:11px;font-weight:700;border-radius:3px;padding:0 4px;color:#fff;background:#666;vertical-align:1px}
+.gD{background:#b0306a}.gH{background:#2b5d9e}.gMix{background:#6b6b6b}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:#7a5200;background:#ffe7a8;border-radius:3px;padding:0 4px;margin-top:2px}
+.ev.big{box-shadow:inset 0 0 0 1px var(--big)}
+.note{display:block;font-size:12px;color:var(--muted);font-style:italic}
+.ev.cx{opacity:.7}
+.ev.cx b,.ev.cx .t{text-decoration:line-through}
+.ev.cx .note{color:#b23a2e;font-style:normal;font-weight:600}
+.hidecol-Alpin_Damen .c-Alpin_Damen,.hidecol-Alpin_Herren .c-Alpin_Herren,
+.hidecol-Springen_Damen .c-Springen_Damen,.hidecol-Springen_Herren .c-Springen_Herren,
+.hidecol-Kombi_Damen .c-Kombi_Damen,.hidecol-Kombi_Herren .c-Kombi_Herren,
+.hidecol-Biathlon .c-Biathlon{display:none}
+tr.empty,.hidepast tr.past,.hidepast tr.month[data-past="1"]{display:none}
+
+@media print{
+  @page{size:A4 landscape;margin:9mm 8mm}
+  body{background:#fff;font-size:8.6pt;line-height:1.25}
+  header{padding:0 0 3mm}
+  h1{font-size:15pt}
+  .sub{font-size:9pt}
+  .controls{display:none}
+  .wrap{padding:0;overflow:visible}
+  table{min-width:0;border-radius:0;border:1px solid #999}
+  thead{display:table-header-group}
+  thead th{position:static;font-size:8pt;padding:3px 4px}
+  thead th.date{width:15mm}
+  tr{break-inside:avoid;page-break-inside:avoid}
+  tr.month th{font-size:10pt;padding:2px 6px}
+  td,tbody th.date{padding:2px 3px;border-bottom-color:#bbb}
+  tr.past{opacity:1}
+  tr.today th.date::after{content:none}
+  tr.today th.date{background:var(--we)}
+  .ev{padding:1px 3px;margin:0 0 2px}
+  .g,.tag{font-size:6.5pt}
+  .note{font-size:7.5pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:700px){h1{font-size:21px}.panel{left:0;right:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Wintersport-Kalender 2026/27</h1>
+  </div>
+  <div class="controls">
+    <details class="filter" id="filter">
+      <summary>Filter<span class="n" id="fcount"></span></summary>
+      <div class="panel">
+        <h3>Sportarten</h3>
+        <div>{{TOGGLES}}</div>
+        <h3>Zeitraum</h3>
+        <div><label><input type="checkbox" id="hidepast"> Vergangene Tage ausblenden</label></div>
+        <button type="button" class="reset" id="freset">Alles anzeigen</button>
+      </div>
+    </details>
+    <button type="button" onclick="window.print()">Drucken</button>
+  </div>
+</header>
+
+<div class="wrap">
+<table id="cal">
+  <thead><tr><th class="date">Datum</th>{{THEAD}}</tr></thead>
+  <tbody>
+{{ROWS}}
+  </tbody>
+</table>
+</div>
+
+
+<script>
+(function(){
+  var table=document.getElementById('cal'), boxes=[].slice.call(document.querySelectorAll('[data-col]')),
+      past=document.getElementById('hidepast'), KEY='wsk2627';
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({off:boxes.filter(function(b){return !b.checked}).map(function(b){return b.dataset.col}),past:past.checked}))}catch(e){}}
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;
+    boxes.forEach(function(b){b.checked=s.off.indexOf(b.dataset.col)<0});past.checked=!!s.past}catch(e){}}
+  function apply(){
+    var off=[];
+    boxes.forEach(function(b){table.classList.toggle('hidecol-'+b.dataset.col,!b.checked);if(!b.checked)off.push(b.dataset.col)});
+    document.body.classList.toggle('hidepast',past.checked);
+    // hide days with nothing in the visible columns, and months that end up empty
+    var month=null, monthHas=false;
+    [].forEach.call(table.tBodies[0].rows,function(tr){
+      if(tr.classList.contains('month')){ if(month)month.classList.toggle('empty',!monthHas); month=tr; monthHas=false; return; }
+      var has=[].some.call(tr.cells,function(td){
+        if(td.tagName!=='TD')return false;
+        var col=(td.className.match(/c-(\S+)/)||[])[1];
+        return off.indexOf(col)<0 && td.children.length>0;
+      });
+      tr.classList.toggle('empty',!has);
+      if(has && !(past.checked && tr.classList.contains('past')))monthHas=true;
+    });
+    if(month)month.classList.toggle('empty',!monthHas);
+    [].forEach.call(table.querySelectorAll('tr.month th'),function(th){th.colSpan=1+boxes.length-off.length});
+    var n=off.length+(past.checked?1:0), f=document.getElementById('filter');
+    f.classList.toggle('active',n>0); document.getElementById('fcount').textContent=n;
+  }
+  document.getElementById('freset').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=true}); past.checked=false; apply(); save();
+  });
+  document.addEventListener('click',function(e){var f=document.getElementById('filter'); if(f.open&&!f.contains(e.target))f.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('filter').open=false});
+  boxes.concat([past]).forEach(function(b){b.addEventListener('change',function(){apply();save()})});
+  load();apply();
+  var t=document.querySelector('tr.today')||document.querySelector('tr.day:not(.past)');
+  if(t && !location.hash) setTimeout(function(){var y=t.getBoundingClientRect().top+scrollY-120; if(y>300) scrollTo(0,y)},50);
+})();
+</script>
+</body>
+</html>
