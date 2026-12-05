@@ -120,7 +120,7 @@ tr.empty,.hidepast tr.past,.hidepast tr.month[data-past="1"]{display:none}
         <h3>Sportarten</h3>
         <div>{{TOGGLES}}</div>
         <h3>Zeitraum</h3>
-        <div><label><input type="checkbox" id="hidepast"> Vergangene Tage ausblenden</label></div>
+        <div><label><input type="checkbox" id="hidepast" checked> Vergangene Tage ausblenden</label></div>
         <button type="button" class="reset" id="freset">Alles anzeigen</button>
       </div>
     </details>
@@ -141,7 +141,7 @@ tr.empty,.hidepast tr.past,.hidepast tr.month[data-past="1"]{display:none}
 <script>
 (function(){
   var table=document.getElementById('cal'), boxes=[].slice.call(document.querySelectorAll('[data-col]')),
-      past=document.getElementById('hidepast'), KEY='wsk2627';
+      past=document.getElementById('hidepast'), KEY='wsk2627v2';
   function save(){try{localStorage.setItem(KEY,JSON.stringify({off:boxes.filter(function(b){return !b.checked}).map(function(b){return b.dataset.col}),past:past.checked}))}catch(e){}}
   function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;
     boxes.forEach(function(b){b.checked=s.off.indexOf(b.dataset.col)<0});past.checked=!!s.past}catch(e){}}
@@ -163,7 +163,7 @@ tr.empty,.hidepast tr.past,.hidepast tr.month[data-past="1"]{display:none}
     });
     if(month)month.classList.toggle('empty',!monthHas);
     [].forEach.call(table.querySelectorAll('tr.month th'),function(th){th.colSpan=1+boxes.length-off.length});
-    var n=off.length+(past.checked?1:0), f=document.getElementById('filter');
+    var n=off.length, f=document.getElementById('filter');
     f.classList.toggle('active',n>0); document.getElementById('fcount').textContent=n;
   }
   document.getElementById('freset').addEventListener('click',function(){
@@ -172,6 +172,10 @@ tr.empty,.hidepast tr.past,.hidepast tr.month[data-past="1"]{display:none}
   document.addEventListener('click',function(e){var f=document.getElementById('filter'); if(f.open&&!f.contains(e.target))f.open=false});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('filter').open=false});
   boxes.concat([past]).forEach(function(b){b.addEventListener('change',function(){apply();save()})});
+  var now=new Date(), iso=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+  [].forEach.call(table.querySelectorAll('tr.day'),function(tr){
+    tr.classList.toggle('past',tr.dataset.d<iso); tr.classList.toggle('today',tr.dataset.d===iso);
+  });
   load();apply();
   var t=document.querySelector('tr.today')||document.querySelector('tr.day:not(.past)');
   if(t && !location.hash) setTimeout(function(){var y=t.getBoundingClientRect().top+scrollY-120; if(y>300) scrollTo(0,y)},50);

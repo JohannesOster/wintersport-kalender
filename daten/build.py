@@ -104,7 +104,7 @@ for d in days:
     if d == today: cls.append("today")
     kw = d.isocalendar()[1]
     tds = "".join(f'<td class="c-{k} {s}">{cell(by_day[d][k])}</td>' for k, _, s in COLS)
-    rows.append(f'<tr class="{" ".join(cls)}" data-kw="{kw}"><th class="date"><span class="wd">{WD[d.weekday()]}</span> '
+    rows.append(f'<tr class="{" ".join(cls)}" data-kw="{kw}" data-d="{d.isoformat()}"><th class="date"><span class="wd">{WD[d.weekday()]}</span> '
                 f'{d:%d.%m.}</th>{tds}</tr>')
 
 counts = defaultdict(int)
